@@ -1,15 +1,15 @@
+<h1 align="center">Dev Trace (Python)</h1>
+
+<p align="center">
+  Turn an email address into a public developer profile. The free layers need no keys.
+</p>
+
 <p align="center">
   <a href="#quick-start">Quick start</a> ·
   <a href="#the-waterfall">Waterfall</a> ·
   <a href="#spend">Spend</a> ·
   <a href="https://github.com/built-for-devs/dev-trace-skill">Node CLI and Claude skill</a> ·
   <a href="LICENSE">MIT</a>
-</p>
-
-<h1 align="center">Dev Trace (Python)</h1>
-
-<p align="center">
-  Turn an email address into a public developer profile. The free layers need no keys.
 </p>
 
 ---

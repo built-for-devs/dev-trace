@@ -4,12 +4,20 @@ Turn an email into a public developer profile. **Open source, free to run.**
 Bring your own API keys to unlock deeper layers — Trace just sets up the
 plumbing so adding a key is one line.
 
+This repository is the Python CLI. For the dependency-free Node skill or Claude Code plugin, see [dev-trace-skill](https://github.com/built-for-devs/dev-trace-skill). Their flags and JSON formats are not interchangeable.
+
+## Quick start
+
+Use Python 3.10 or newer. From a checkout on macOS or Linux:
+
 ```bash
-pip install -r requirements.txt
+python3 -m venv .venv
+source .venv/bin/activate
+python3 -m pip install -r requirements.txt
 python3 trace.py someone@example.com --pretty
 ```
 
-That works with **zero keys**. The free layers run immediately.
+You don't need credentials for the free layers. For a no-charge run, use an environment without `HUNTER_API_KEY`, `TABSTACK_API_KEY`, or `SIXTYFOUR_API_KEY` set and leave them out of `.env`. Use an address you are authorized to look up; `example.com` is a placeholder.
 
 ## The waterfall
 
@@ -22,9 +30,7 @@ That works with **zero keys**. The free layers run immediately.
 | 3 | enriched | Tabstack web/company | `TABSTACK_API_KEY` | only if key added |
 | 4 | deep | SixtyFour completeness | `SIXTYFOUR_API_KEY` | only if key added |
 
-**Gravatar and GitHub are core and always run — no key required.** They have no
-line in `.env` because they need no key, not because they're optional. Any keyed
-layer without its key is skipped and reported in `meta.depths`, never an error.
+The free layers need no key and run when the input passes validation and the depth ceiling allows them. The default ceiling is 4. `--max-depth 2` skips Tabstack and SixtyFour, but Hunter verification can still use credits at depth 1 if its key is configured. Check `meta.depths` to see which layers ran or were skipped.
 
 ## Adding your keys
 
@@ -65,6 +71,7 @@ Where to get them:
 - `meta.match_status` — `verified` | `probable` | `unverified_candidates`. When an
   email can't be confidently tied to an identity, Trace returns candidates rather
   than guessing. It fails safe instead of inventing data.
+- Use `sources` and `conflicts` to review fields before relying on them. Treat a candidate as unconfirmed and keep saved output private: it contains the input address as well as any profile fields.
 
 ## Principles
 
@@ -83,6 +90,16 @@ Where to get them:
   candidate email list. Don't run Trace on networks where that is a concern.
 - Tabstack/SixtyFour request shapes are scaffolds — confirm endpoints/fields
   against current API docs before relying on paid output.
+
+## Run tests
+
+With the virtual environment active, install the optional DNS dependency: the
+runtime works without it, but the MX tests need it.
+
+```bash
+python3 -m pip install dnspython
+python3 -m pytest
+```
 
 ## License
 

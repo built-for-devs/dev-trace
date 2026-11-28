@@ -91,6 +91,16 @@ Where to get them:
 - Tabstack/SixtyFour request shapes are scaffolds — confirm endpoints/fields
   against current API docs before relying on paid output.
 
+## Run tests
+
+With the virtual environment active, install the optional DNS dependency: the
+runtime works without it, but the MX tests need it.
+
+```bash
+python3 -m pip install dnspython
+python3 -m pytest
+```
+
 ## License
 
 MIT — see [LICENSE](LICENSE).

@@ -92,7 +92,7 @@ Each field in `profile` has the same envelope:
 
 In `meta`:
 
-- `depths` gives the status of each layer. Values include `ran`, `ok`, `no_match`, `rate_limited`, `skipped_no_key`, `error` and `http_<status>`.
+- `depths` gives the status of layers the waterfall reaches. Layers above `--max-depth` are omitted. Values include `ran`, `ok`, `no_match`, `rate_limited`, `skipped_no_key`, `error` and `http_<status>`.
 - `match_status` is `verified` when GitHub resolves at confidence 0.7 or higher, `probable` when it resolves below that, and `unverified_candidates` otherwise. At `--max-depth 1`, a Gravatar hit alone also gives `probable`.
 - `candidates` lists GitHub logins that were tried and did not resolve, or resolved below the 0.5 threshold.
 
@@ -100,7 +100,7 @@ Keep saved output private. It contains the address you looked up.
 
 ## The waterfall
 
-Each layer runs in order and merges into one profile. A layer that cannot run is recorded in `meta.depths` and the run continues.
+Layers run in order up to the depth ceiling and merge into one profile. If the waterfall reaches a layer but skips it (for example, because a key is missing), its status is recorded in `meta.depths` and the run continues.
 
 | Depth | Layer | Source | Key | Runs by default |
 |---|---|---|---|---|

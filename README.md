@@ -22,7 +22,7 @@ Four rules hold for every run:
 
 - **Public sources only.** Every field traces to a public source. Nothing is stored. The result is written to stdout.
 - **Candidates, not guesses.** A GitHub profile is merged only when it resolves at match confidence 0.5 or higher. Logins that were tried and did not resolve are listed under `meta.candidates`.
-- **Paid layers wait for a key.** Without a key, a paid layer reports `skipped_no_key` and sends no request. With a key, it runs on every run that reaches its depth. Read [Spend](#spend) before you add one.
+- **Paid layers wait for a key.** Without a key, a paid layer sends no request, and reports `skipped_no_key` if the run reaches it. With a key, it runs on every run that reaches its depth. Read [Spend](#spend) before you add one.
 - **No key, no paid call.** A run with no keys sends requests only to DNS, Gravatar and GitHub.
 
 ## Quick start
@@ -92,7 +92,7 @@ Each field in `profile` has the same envelope:
 
 In `meta`:
 
-- `depths` gives the status of each layer. Values include `ran`, `ok`, `no_match`, `rate_limited`, `skipped_no_key`, `error` and `http_<status>`.
+- `depths` gives the status of layers the waterfall reaches. Layers above `--max-depth` are omitted. Values include `ran`, `ok`, `no_match`, `rate_limited`, `skipped_no_key`, `error` and `http_<status>`.
 - `match_status` is `verified` when GitHub resolves at confidence 0.7 or higher, `probable` when it resolves below that, and `unverified_candidates` otherwise. At `--max-depth 1`, a Gravatar hit alone also gives `probable`.
 - `candidates` lists GitHub logins that were tried and did not resolve, or resolved below the 0.5 threshold.
 
@@ -100,7 +100,7 @@ Keep saved output private. It contains the address you looked up.
 
 ## The waterfall
 
-Each layer runs in order and merges into one profile. A layer that cannot run is recorded in `meta.depths` and the run continues.
+Layers run in order up to the depth ceiling and merge into one profile. If the waterfall reaches a layer but skips it (for example, because a key is missing), its status is recorded in `meta.depths` and the run continues.
 
 | Depth | Layer | Source | Key | Runs by default |
 |---|---|---|---|---|

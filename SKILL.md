@@ -29,8 +29,9 @@ their own API keys to unlock deeper layers. Email in, JSON out.
 - **Depth 4 — Deep** (`SIXTYFOUR_API_KEY`): SixtyFour completeness backstop,
   public professional fields only, flagged customer-scoped.
 
-Any layer missing its key is **skipped and reported in `meta.depths`** — never an
-error. With zero keys you still get a real profile from the free layers.
+Any layer the run reaches without its key is **skipped and reported in
+`meta.depths`** — never an error. Layers above `--max-depth` are left out. With
+zero keys you still get a real profile from the free layers.
 
 ## Output
 
@@ -40,7 +41,7 @@ error. With zero keys you still get a real profile from the free layers.
 { "value": "...", "confidence": 0.0-1.0, "public": true, "sources": [...], "derived": false }
 ```
 
-- `meta.depths` — which layers ran / skipped_no_key / rate_limited.
+- `meta.depths` — status of each layer reached: ran / skipped_no_key / rate_limited.
 - `meta.match_status` — `verified` | `probable` | `unverified_candidates`. When an
   email can't be confidently tied to a GitHub identity, Trace returns candidates
   rather than fusing a wrong guess. It fails safe instead of inventing data.

@@ -22,7 +22,7 @@ Four rules hold for every run:
 
 - **Public sources only.** Every field traces to a public source. Nothing is stored. The result is written to stdout.
 - **Candidates, not guesses.** A GitHub profile is merged only when it resolves at match confidence 0.5 or higher. Logins that were tried and did not resolve are listed under `meta.candidates`.
-- **Paid layers wait for a key.** Without a key, a paid layer reports `skipped_no_key` and sends no request. With a key, it runs on every run that reaches its depth. Read [Spend](#spend) before you add one.
+- **Paid layers wait for a key.** Without a key, a paid layer sends no request, and reports `skipped_no_key` if the run reaches it. With a key, it runs on every run that reaches its depth. Read [Spend](#spend) before you add one.
 - **No key, no paid call.** A run with no keys sends requests only to DNS, Gravatar and GitHub.
 
 ## Quick start
